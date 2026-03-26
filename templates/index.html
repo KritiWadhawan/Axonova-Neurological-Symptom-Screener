@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Axonova — Neurological Symptom Assessment</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#f6f5f1;--paper:#fff;--ink:#181714;--ink2:#52504a;--ink3:#9a9890;
+  --rule:#e4e1d8;--rule2:#d0cdc4;
+  --red:#a82828;--red-bg:#fdf0f0;--red-border:#f0c0c0;
+  --amber:#9a5800;--amber-bg:#fdf6e8;--amber-border:#f0d890;
+  --green:#1e6b3a;--green-bg:#eef7f2;--green-border:#a0d4b4;
+  --blue:#1a3f7a;--blue-bg:#eef2fa;--blue-border:#b0c8f0;
+  --accent:#1e3d78;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --mono:'DM Mono',monospace;
+  --r:10px;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;min-height:100vh;}
+.shell{max-width:740px;margin:0 auto;padding:0 22px 100px;}
+
+/* ── HEADER ── */
+.site-header{padding:24px 0 20px;border-bottom:1px solid var(--rule);margin-bottom:44px;display:flex;align-items:center;justify-content:space-between;}
+.logo-wrap{display:flex;align-items:center;gap:11px;}
+.logo-mark{width:34px;height:34px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-mark svg{width:20px;height:20px;}
+.logo-text{display:flex;flex-direction:column;line-height:1.1;}
+.logo-name{font-family:var(--serif);font-size:17px;font-weight:400;color:var(--ink);letter-spacing:-0.2px;}
+.logo-sub{font-family:var(--mono);font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);margin-top:1px;}
+.header-badge{font-family:var(--mono);font-size:10px;color:var(--ink3);letter-spacing:0.5px;border:1px solid var(--rule2);border-radius:4px;padding:4px 10px;}
+
+/* ── LANDING ── */
+.eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:2px;color:var(--ink3);text-transform:uppercase;margin-bottom:18px;}
+.land-h1{font-family:var(--serif);font-size:clamp(30px,5.5vw,48px);font-weight:300;line-height:1.18;color:var(--ink);margin-bottom:18px;}
+.land-h1 em{font-style:italic;color:var(--accent);}
+.land-body{font-size:15.5px;color:var(--ink2);line-height:1.78;max-width:540px;margin-bottom:36px;font-weight:300;}
+.cond-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:40px;}
+.cond-pill{border:1px solid var(--rule2);border-radius:4px;padding:5px 11px;font-size:11.5px;font-family:var(--mono);color:var(--ink2);background:var(--paper);}
+.btn-primary{background:var(--ink);color:#fff;border:none;border-radius:var(--r);padding:15px 34px;font-family:var(--sans);font-size:15px;font-weight:500;cursor:pointer;transition:opacity .15s;display:inline-flex;align-items:center;gap:9px;}
+.btn-primary:hover{opacity:.82;}
+.notice-box{background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:var(--r);padding:14px 18px;font-size:13px;color:var(--amber);line-height:1.65;margin-top:30px;}
+.notice-box strong{font-weight:500;}
+
+/* ── WHO ── */
+#screen-who{display:none;}
+.screen-title{font-family:var(--serif);font-size:24px;font-weight:300;color:var(--ink);margin-bottom:8px;}
+.screen-sub{font-size:14px;color:var(--ink3);margin-bottom:28px;}
+.who-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:32px;}
+.who-card{background:var(--paper);border:1.5px solid var(--rule);border-radius:var(--r);padding:24px 20px;cursor:pointer;transition:all .15s;text-align:left;}
+.who-card:hover{border-color:var(--accent);}
+.who-card.selected{border-color:var(--accent);background:var(--blue-bg);}
+.who-card-icon{font-size:22px;margin-bottom:10px;}
+.who-card-title{font-weight:500;font-size:15px;color:var(--ink);margin-bottom:3px;}
+.who-card-sub{font-size:13px;color:var(--ink3);}
+.age-section{margin-bottom:32px;}
+.age-label{font-size:14px;font-weight:500;color:var(--ink2);margin-bottom:12px;}
+.age-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.age-btn{background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);padding:12px 10px;font-size:13px;color:var(--ink2);cursor:pointer;transition:all .15s;font-family:var(--sans);text-align:center;}
+.age-btn:hover{border-color:var(--accent);}
+.age-btn.sel{border-color:var(--accent);background:var(--blue-bg);font-weight:500;color:var(--ink);}
+
+/* ── QUIZ ── */
+#screen-quiz{display:none;}
+.prog-header{display:flex;align-items:center;gap:14px;margin-bottom:40px;}
+.prog-track{flex:1;height:2px;background:var(--rule);border-radius:1px;overflow:hidden;}
+.prog-done{height:100%;background:var(--accent);transition:width .4s ease;}
+.prog-lbl{font-family:var(--mono);font-size:10.5px;color:var(--ink3);white-space:nowrap;}
+.q-section-tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);margin-bottom:13px;}
+.q-section-bar{width:18px;height:2px;border-radius:1px;}
+.q-text{font-family:var(--serif);font-size:clamp(19px,3vw,25px);font-weight:300;line-height:1.42;color:var(--ink);margin-bottom:7px;}
+.q-ctx{font-size:13.5px;color:var(--ink3);margin-bottom:26px;font-style:italic;font-weight:300;}
+.multi-hint{font-size:12px;color:var(--ink3);margin-bottom:10px;font-style:italic;}
+.options{display:flex;flex-direction:column;gap:8px;margin-bottom:28px;}
+.opt{background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);padding:14px 18px;font-size:14.5px;color:var(--ink);cursor:pointer;transition:all .15s;text-align:left;display:flex;align-items:flex-start;gap:12px;font-family:var(--sans);line-height:1.45;}
+.opt:hover{border-color:var(--accent);background:var(--blue-bg);}
+.opt.sel{border-color:var(--accent);background:var(--blue-bg);font-weight:500;}
+.opt-bul{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--rule2);flex-shrink:0;margin-top:2px;transition:all .15s;display:flex;align-items:center;justify-content:center;}
+.opt.sel .opt-bul{background:var(--accent);border-color:var(--accent);}
+.opt.sel .opt-bul::after{content:'';width:6px;height:6px;border-radius:50%;background:#fff;}
+.opt.multi .opt-bul{border-radius:3px;}
+.opt.multi.sel .opt-bul{border-radius:3px;}
+.nav-row{display:flex;gap:10px;align-items:center;}
+.btn-next{background:var(--ink);color:#fff;border:none;border-radius:var(--r);padding:13px 28px;font-size:14.5px;font-weight:500;cursor:pointer;font-family:var(--sans);transition:all .15s;opacity:.28;pointer-events:none;}
+.btn-next.on{opacity:1;pointer-events:all;}
+.btn-next.on:hover{opacity:.82;}
+.btn-back{background:transparent;border:1px solid var(--rule2);border-radius:var(--r);padding:12px 20px;font-size:14px;color:var(--ink2);cursor:pointer;font-family:var(--sans);transition:all .15s;}
+.btn-back:hover{border-color:var(--ink2);}
+
+/* ── RESULTS ── */
+#screen-results{display:none;}
+.report-topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);margin-bottom:32px;}
+.report-meta{font-size:12.5px;color:var(--ink3);}
+.report-meta strong{display:block;font-family:var(--mono);font-size:11px;color:var(--ink);font-weight:500;margin-bottom:2px;letter-spacing:0.3px;}
+.btn-print{background:transparent;border:1px solid var(--rule2);border-radius:var(--r);padding:9px 16px;font-size:13px;color:var(--ink2);cursor:pointer;font-family:var(--sans);transition:all .15s;}
+.btn-print:hover{border-color:var(--ink);}
+.rep-section{margin-bottom:30px;}
+.rep-section-head{font-family:var(--mono);font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--ink3);padding-bottom:10px;border-bottom:1px solid var(--rule);margin-bottom:18px;}
+.flag-bar{border-radius:var(--r);padding:16px 20px;display:flex;align-items:flex-start;gap:14px;margin-bottom:6px;}
+.flag-bar.red{background:var(--red-bg);border:1px solid var(--red-border);}
+.flag-bar.amber{background:var(--amber-bg);border:1px solid var(--amber-border);}
+.flag-bar.green{background:var(--green-bg);border:1px solid var(--green-border);}
+.flag-icon{font-size:17px;flex-shrink:0;margin-top:2px;}
+.flag-title{font-weight:500;font-size:14.5px;margin-bottom:4px;}
+.flag-bar.red .flag-title{color:var(--red);}
+.flag-bar.amber .flag-title{color:var(--amber);}
+.flag-bar.green .flag-title{color:var(--green);}
+.flag-body{font-size:13.5px;color:var(--ink2);line-height:1.65;}
+.tl-item{display:flex;gap:15px;padding-bottom:16px;position:relative;}
+.tl-item::before{content:'';position:absolute;left:6px;top:14px;bottom:0;width:1px;background:var(--rule);}
+.tl-item:last-child::before{display:none;}
+.tl-dot{width:13px;height:13px;border-radius:50%;border:2px solid var(--rule2);background:var(--bg);flex-shrink:0;margin-top:4px;z-index:1;}
+.tl-dot.on{border-color:var(--accent);background:var(--accent);}
+.tl-lbl{font-size:12.5px;font-weight:500;color:var(--ink);margin-bottom:2px;}
+.tl-val{font-size:13.5px;color:var(--ink2);line-height:1.5;}
+.diff-item{background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);padding:16px 18px;margin-bottom:10px;}
+.diff-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:12px;}
+.diff-name{font-weight:500;font-size:15px;color:var(--ink);}
+.diff-clinical{font-family:var(--mono);font-size:10.5px;color:var(--ink3);white-space:nowrap;}
+.rel-track{height:4px;background:var(--rule);border-radius:2px;flex:1;max-width:110px;overflow:hidden;flex-shrink:0;}
+.rel-fill{height:100%;border-radius:2px;transition:width 1s ease .3s;width:0;}
+.diff-match{font-size:13.5px;color:var(--ink2);line-height:1.65;margin-bottom:5px;}
+.diff-caveat{font-size:12px;color:var(--ink3);font-style:italic;}
+.referral-box{background:var(--blue-bg);border:1px solid var(--blue-border);border-radius:var(--r);padding:20px;}
+.referral-title{font-weight:500;font-size:14.5px;color:var(--blue);margin-bottom:12px;}
+.ref-list{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.ref-list li{font-size:14px;color:var(--ink2);display:flex;gap:10px;align-items:flex-start;line-height:1.55;}
+.ref-list li::before{content:'→';color:var(--blue);flex-shrink:0;margin-top:1px;}
+
+/* ── AI SUMMARY ── */
+.ai-summary-panel{background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);padding:26px;}
+.ai-sum-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--ink3);margin-bottom:8px;}
+.ai-sum-title{font-family:var(--serif);font-size:20px;font-weight:300;color:var(--ink);margin-bottom:4px;}
+.ai-sum-sub{font-size:13px;color:var(--ink3);margin-bottom:20px;border-bottom:1px solid var(--rule);padding-bottom:16px;}
+.ai-sum-text{font-size:15px;line-height:1.82;color:var(--ink);font-weight:300;white-space:pre-wrap;}
+.ai-loading{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink3);font-style:italic;padding:8px 0;}
+.dot-pulse span{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);margin:0 2px;animation:dp 1.2s ease-in-out infinite;}
+.dot-pulse span:nth-child(2){animation-delay:.2s;}
+.dot-pulse span:nth-child(3){animation-delay:.4s;}
+@keyframes dp{0%,80%,100%{opacity:.2;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+
+/* ── CHAT ── */
+.ai-chat-panel{background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;margin-top:30px;}
+.chat-header{background:var(--ink);padding:16px 20px;display:flex;align-items:center;gap:10px;}
+.chat-header-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:blink 2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+.chat-header-text{color:#fff;font-size:14px;font-weight:500;}
+.chat-header-sub{color:rgba(255,255,255,.55);font-size:12px;margin-left:auto;}
+.chat-messages{padding:20px;min-height:160px;max-height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;}
+.msg{max-width:88%;}
+.msg-ai{align-self:flex-start;}
+.msg-user{align-self:flex-end;}
+.msg-bubble{padding:12px 16px;border-radius:12px;font-size:14px;line-height:1.65;}
+.msg-ai .msg-bubble{background:var(--bg);border:1px solid var(--rule);color:var(--ink);border-radius:4px 12px 12px 12px;}
+.msg-user .msg-bubble{background:var(--accent);color:#fff;border-radius:12px 4px 12px 12px;}
+.msg-sender{font-size:11px;color:var(--ink3);margin-bottom:4px;font-family:var(--mono);}
+.msg-user .msg-sender{text-align:right;color:rgba(26,63,120,.6);}
+.chat-input-row{display:flex;border-top:1px solid var(--rule);}
+.chat-input{flex:1;border:none;background:transparent;padding:14px 18px;font-size:14px;color:var(--ink);font-family:var(--sans);outline:none;resize:none;height:52px;line-height:1.4;}
+.chat-input::placeholder{color:var(--ink3);}
+.chat-send{background:var(--accent);color:#fff;border:none;padding:0 20px;cursor:pointer;font-size:14px;font-family:var(--sans);font-weight:500;transition:opacity .15s;flex-shrink:0;}
+.chat-send:hover{opacity:.85;}
+.chat-send:disabled{opacity:.35;cursor:not-allowed;}
+.chat-suggestions{padding:0 20px 14px;display:flex;flex-wrap:wrap;gap:7px;}
+.chat-sug{border:1px solid var(--rule2);border-radius:6px;padding:7px 12px;font-size:12.5px;color:var(--ink2);cursor:pointer;background:var(--paper);transition:all .15s;font-family:var(--sans);}
+.chat-sug:hover{border-color:var(--accent);color:var(--accent);}
+
+.disclaimer-final{background:var(--rule);border-radius:var(--r);padding:16px 18px;font-size:12px;color:var(--ink3);line-height:1.65;margin-top:24px;}
+.screen{animation:fi .32s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media print{
+  .no-print{display:none!important;}
+  body{background:#fff;}
+  #screen-results{display:block!important;}
+  #screen-landing,#screen-who,#screen-quiz{display:none!important;}
+}
+@media(max-width:520px){
+  .who-cards{grid-template-columns:1fr;}
+  .age-grid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header class="site-header no-print">
+  <div class="logo-wrap">
+    <div class="logo-mark">
+      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="10" cy="10" r="3.2" fill="white"/>
+        <line x1="10" y1="6.8" x2="10" y2="2" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="10" y1="13.2" x2="10" y2="18" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="6.8" y1="10" x2="2" y2="10" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="13.2" y1="10" x2="18" y2="10" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="7.7" y1="7.7" x2="4.3" y2="4.3" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="12.3" y1="12.3" x2="15.7" y2="15.7" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="12.3" y1="7.7" x2="15.7" y2="4.3" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="7.7" y1="12.3" x2="4.3" y2="15.7" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <span class="logo-name">Axonova</span>
+      <span class="logo-sub">Neurological Assessment</span>
+    </div>
+  </div>
+  <div class="header-badge">Clinical Screening Tool</div>
+</header>
+
+<!-- LANDING -->
+<div id="screen-landing" class="screen">
+  <div class="eyebrow">Symptom Assessment · v2.1</div>
+  <h1 class="land-h1">Something feels<br><em>different.</em> Let's find out what.</h1>
+  <p class="land-body">Axonova guides you through a structured neurological symptom assessment — covering everything from tremor and memory to anxiety, headaches, and sensory changes. Your answers generate a report you can bring to your General Practitioner or specialist.</p>
+  <div class="cond-row">
+    <span class="cond-pill">Parkinson's disease</span>
+    <span class="cond-pill">Alzheimer's / MCI</span>
+    <span class="cond-pill">Multiple sclerosis</span>
+    <span class="cond-pill">Essential tremor</span>
+    <span class="cond-pill">Anxiety & stress disorders</span>
+    <span class="cond-pill">Stroke / TIA risk</span>
+    <span class="cond-pill">Normal pressure hydrocephalus</span>
+    <span class="cond-pill">Migraine & headache disorders</span>
+  </div>
+  <button class="btn-primary" onclick="goWho()">Start assessment →</button>
+  <div class="notice-box">
+    <strong>Important:</strong> Axonova is a symptom-organisation tool — not a diagnostic instrument. It cannot replace a neurological examination. If you are experiencing sudden severe headache, face drooping, arm weakness, or difficulty speaking, call emergency services immediately.
+  </div>
+</div>
+
+<!-- WHO -->
+<div id="screen-who" class="screen">
+  <div class="eyebrow" style="margin-bottom:14px">Step 1 — About the person</div>
+  <div class="screen-title">Who is this assessment for?</div>
+  <div class="screen-sub">This helps phrase the questions correctly.</div>
+  <div class="who-cards">
+    <button class="who-card" onclick="pickWho('self',this)">
+      <div class="who-card-icon">🧑</div>
+      <div class="who-card-title">Myself</div>
+      <div class="who-card-sub">I've been noticing symptoms in myself</div>
+    </button>
+    <button class="who-card" onclick="pickWho('other',this)">
+      <div class="who-card-icon">👴</div>
+      <div class="who-card-title">Someone else</div>
+      <div class="who-card-sub">A parent, partner, or loved one</div>
+    </button>
+  </div>
+  <div class="age-section" id="age-section" style="display:none">
+    <div class="age-label">Age of the person being assessed:</div>
+    <div class="age-grid">
+      <button class="age-btn" onclick="pickAge('18-24',this)">18–24</button>
+      <button class="age-btn" onclick="pickAge('25-29',this)">25–29</button>
+      <button class="age-btn" onclick="pickAge('30-39',this)">30–39</button>
+      <button class="age-btn" onclick="pickAge('40-49',this)">40–49</button>
+      <button class="age-btn" onclick="pickAge('50-59',this)">50–59</button>
+      <button class="age-btn" onclick="pickAge('60-69',this)">60–69</button>
+      <button class="age-btn" onclick="pickAge('70-79',this)">70–79</button>
+      <button class="age-btn" onclick="pickAge('80plus',this)">80 +</button>
+    </div>
+  </div>
+  <button class="btn-next" id="who-next-btn" onclick="goQuiz()">Continue →</button>
+</div>
+
+<!-- QUIZ -->
+<div id="screen-quiz" class="screen">
+  <div class="prog-header no-print">
+    <div class="prog-track"><div class="prog-done" id="prog-fill"></div></div>
+    <div class="prog-lbl" id="prog-lbl">0%</div>
+  </div>
+  <div id="q-area"></div>
+</div>
+
+<!-- RESULTS -->
+<div id="screen-results" class="screen">
+  <div class="report-topbar no-print">
+    <div class="report-meta">
+      <strong>AXONOVA SYMPTOM ASSESSMENT REPORT</strong>
+      Generated <span id="rpt-date"></span> · For discussion with your General Practitioner or specialist
+    </div>
+    <button class="btn-print no-print" onclick="window.print()">🖨 Print / Save PDF</button>
+  </div>
+
+  <div class="rep-section">
+    <div class="rep-section-head">Urgency assessment</div>
+    <div id="flag-area"></div>
+  </div>
+  <div class="rep-section">
+    <div class="rep-section-head">Symptom profile</div>
+    <div id="timeline-area"></div>
+  </div>
+  <div class="rep-section">
+    <div class="rep-section-head">Conditions to discuss with your General Practitioner</div>
+    <div id="diff-note" style="font-size:13px;color:var(--ink3);margin-bottom:14px;font-style:italic;"></div>
+    <div id="diff-area"></div>
+  </div>
+  <div class="rep-section">
+    <div class="rep-section-head">Recommended next steps</div>
+    <div class="referral-box" id="referral-area"></div>
+  </div>
+  <div class="rep-section">
+    <div class="rep-section-head">Clinical interpretation</div>
+    <div class="ai-summary-panel">
+      <div class="ai-sum-eyebrow">AI-assisted analysis</div>
+      <div class="ai-sum-title">What your symptom pattern suggests</div>
+      <div class="ai-sum-sub">Based on your responses — for context and conversation, not diagnosis</div>
+      <div id="ai-sum-area" class="ai-loading">
+        <div class="dot-pulse"><span></span><span></span><span></span></div>
+        <span>Analysing your responses…</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASK AXONOVA CHAT -->
+  <div class="rep-section no-print">
+    <div class="rep-section-head">Ask Axonova</div>
+    <div class="ai-chat-panel">
+      <div class="chat-header">
+        <div class="chat-header-dot"></div>
+        <div class="chat-header-text">Axonova Assistant</div>
+        <div class="chat-header-sub">Ask anything about your results</div>
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="msg msg-ai">
+          <div class="msg-sender">Axonova</div>
+          <div class="msg-bubble">I've reviewed your symptom assessment. Feel free to ask me anything — about what the results mean, what to expect at a General Practitioner appointment, what a specific term means, or anything else on your mind.</div>
+        </div>
+      </div>
+      <div class="chat-suggestions" id="chat-sugs">
+        <button class="chat-sug" onclick="sendSug(this)">What should I tell my GP?</button>
+        <button class="chat-sug" onclick="sendSug(this)">What does the top condition mean?</button>
+        <button class="chat-sug" onclick="sendSug(this)">Could this be anxiety or stress?</button>
+        <button class="chat-sug" onclick="sendSug(this)">What tests might the doctor order?</button>
+        <button class="chat-sug" onclick="sendSug(this)">Is this serious?</button>
+      </div>
+      <div class="chat-input-row">
+        <textarea class="chat-input" id="chat-input" placeholder="Type your question…" onkeydown="chatKeydown(event)" rows="1"></textarea>
+        <button class="chat-send" id="chat-send-btn" onclick="sendChat()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="disclaimer-final">
+    Axonova is a symptom-organisation tool informed by published neurological screening frameworks including MDS-UPDRS, MMSE domains, McDonald criteria, and ABCD2 stroke risk. It does not constitute a medical diagnosis. A qualified neurologist must evaluate any concerning symptoms in person. This report is designed to facilitate a more productive clinical consultation, not to replace one.
+  </div>
+  <div style="margin-top:20px;" class="no-print">
+    <button class="btn-back" onclick="restart()">← Start over</button>
+  </div>
+</div>
+
+</div><!-- /shell -->
+
+<script>
+// ── STATE ──────────────────────────────────────────────────────────────────
+let whoMode=null, ageGroup=null, answers={}, qStack=[], curIdx=0;
+let reportContext='', chatHistory=[];
+
+const pr  = () => whoMode==='self' ? 'you'   : 'they';
+const po  = () => whoMode==='self' ? 'your'  : 'their';
+const has = () => whoMode==='self' ? 'have'  : 'has';
+
+// ── QUESTION BANK ──────────────────────────────────────────────────────────
+const Q = {
+  entry:{id:'entry',section:'Main concern',col:'#1e3d78',
+    text:()=>`What is the main symptom that ${has()} been bothering ${pr()}?`,
+    ctx:()=>'Choose the one that concerns you most.',type:'single',
+    opts:[
+      {l:'Memory problems — forgetting things, confusion, disorientation',v:'memory'},
+      {l:'Tremor or shaking — hands, head, or voice',v:'tremor'},
+      {l:'Movement or balance problems — stiffness, slowness, falling',v:'movement'},
+      {l:'Speech or language difficulties — finding words, slurring',v:'speech'},
+      {l:'Vision changes — double vision, eye pain, vision loss',v:'vision'},
+      {l:'Mood, anxiety, or personality changes',v:'mood'},
+      {l:'Numbness, tingling, or weakness in limbs',v:'sensory'},
+      {l:'Headaches — new, changed pattern, or severe',v:'headache'},
+    ]},
+
+  duration:{id:'duration',section:'History',col:'#5a5a4a',
+    text:()=>`How long ${has()} ${pr()} been noticing this?`,
+    ctx:()=>'A rough estimate is fine.',type:'single',
+    opts:[
+      {l:'Started suddenly — hours to days ago',v:'acute',sc:{stroke:3,ms_r:2}},
+      {l:'A few weeks',v:'weeks',sc:{ms_r:2,tia:1}},
+      {l:'Several months (3–12)',v:'months',sc:{pd:1,ad:1,et:1,anx:1}},
+      {l:'Over a year',v:'years',sc:{pd:2,ad:2,et:2,nph:1,anx:2}},
+      {l:'Gradual — hard to say when it started',v:'insidious',sc:{pd:2,ad:2,nph:1,anx:2}},
+    ]},
+
+  progression:{id:'progression',section:'History',col:'#5a5a4a',
+    text:()=>'How have the symptoms changed over time?',ctx:()=>'',type:'single',
+    opts:[
+      {l:'Slowly and steadily getting worse',v:'progressive',sc:{pd:2,ad:2,nph:1}},
+      {l:'Came on suddenly and stayed roughly the same',v:'static',sc:{stroke:2}},
+      {l:'Episodes — comes and goes, with recovery in between',v:'relapsing',sc:{ms_r:3,tia:2,anx:2}},
+      {l:'Getting better on its own',v:'improving',sc:{}},
+      {l:'Fluctuates day to day but overall getting worse',v:'fluctuating',sc:{ad:1,pd:1,anx:1}},
+    ]},
+
+  mem_type:{id:'mem_type',section:'Memory',col:'#7a3a9a',
+    text:()=>`What kind of memory problems ${has()} ${pr()} been noticing?`,
+    ctx:()=>'Select all that apply.',type:'multi',
+    opts:[
+      {l:'Forgetting recent events — conversations, appointments, what happened today',v:'episodic',sc:{ad:3,mci:3}},
+      {l:'Asking the same question or retelling the same story',v:'repetition',sc:{ad:3}},
+      {l:'Forgetting names of familiar people or common objects',v:'naming',sc:{ad:2,mci:1}},
+      {l:'Getting lost in familiar places or during familiar routes',v:'navigation',sc:{ad:2}},
+      {l:'Trouble with numbers, finances, or following instructions',v:'executive',sc:{ad:2,mci:2,nph:1}},
+      {l:'Brain fog — difficulty thinking clearly, feeling mentally slow',v:'fog',sc:{anx:2,mci:1,ad:1}},
+    ]},
+
+  mem_hint:{id:'mem_hint',section:'Memory',col:'#7a3a9a',
+    text:()=>`When ${pr()} forget something, does a hint or reminder help?`,
+    ctx:()=>'This is one of the most diagnostically useful distinctions in memory assessment.',type:'single',
+    opts:[
+      {l:'Yes — a prompt usually brings it back',v:'cueable',sc:{mci:2,anx:1}},
+      {l:'Sometimes',v:'sometimes',sc:{mci:1,ad:1}},
+      {l:'No — it seems gone entirely even with hints',v:'gone',sc:{ad:3}},
+    ]},
+
+  mem_fn:{id:'mem_fn',section:'Memory',col:'#7a3a9a',
+    text:()=>'Has the memory issue affected daily functioning?',
+    ctx:()=>'Missing appointments, unable to manage finances, needing reminders for tasks.',type:'single',
+    opts:[
+      {l:'No — daily life is essentially normal',v:'intact',sc:{mci:2,anx:1}},
+      {l:'Mild impact — mostly managing but noticeably harder',v:'mild',sc:{mci:2,ad:1}},
+      {l:'Significant impact — needs help with things previously managed alone',v:'sig',sc:{ad:3}},
+    ]},
+
+  mem_assoc:{id:'mem_assoc',section:'Memory',col:'#7a3a9a',
+    text:()=>`Alongside memory changes, ${pr()} ${has()} also noticed:`,
+    ctx:()=>'Select all that apply.',type:'multi',
+    opts:[
+      {l:'Personality changes — irritability, apathy, uncharacteristic behaviour',v:'personality',sc:{ad:2,ftd:3}},
+      {l:'Slowed movement or shuffling',v:'slowness',sc:{pd:2,nph:2}},
+      {l:'Word-finding difficulties — losing words mid-sentence',v:'anomia',sc:{ad:2}},
+      {l:'Visual hallucinations',v:'halluc',sc:{dlb:4}},
+      {l:'Significant day-to-day fluctuation in alertness or confusion',v:'fluct',sc:{dlb:3}},
+      {l:'Urinary urgency or incontinence',v:'bladder',sc:{nph:3}},
+      {l:'None of the above',v:'none',sc:{}},
+    ]},
+
+  tremor_when:{id:'tremor_when',section:'Tremor',col:'#9a6020',
+    text:()=>'When does the tremor most appear?',
+    ctx:()=>'This is the single most important question for identifying tremor type.',type:'single',
+    opts:[
+      {l:'At rest — when the hand is relaxed and not being used',v:'rest',sc:{pd:4}},
+      {l:'Holding a posture — arms outstretched or holding a cup',v:'postural',sc:{et:3,pd:1}},
+      {l:'During movement — reaching for something',v:'action',sc:{et:2,ms_t:2,cbl:3}},
+      {l:'A mixture of rest and movement',v:'mixed',sc:{pd:2,et:1}},
+    ]},
+
+  tremor_where:{id:'tremor_where',section:'Tremor',col:'#9a6020',
+    text:()=>'Where is the tremor? Select all that apply.',ctx:()=>'',type:'multi',
+    opts:[
+      {l:'One hand or arm — started or worse on one side',v:'uni',sc:{pd:3}},
+      {l:'Both hands or arms — roughly equal both sides',v:'bi',sc:{et:3}},
+      {l:'Head — nodding or side-to-side shaking',v:'head',sc:{et:3}},
+      {l:'Voice — wavering or trembling quality',v:'voice',sc:{et:2}},
+      {l:'Legs or feet',v:'legs',sc:{pd:1}},
+    ]},
+
+  tremor_assoc:{id:'tremor_assoc',section:'Tremor',col:'#9a6020',
+    text:()=>`Alongside the tremor, ${pr()} ${has()} also noticed:`,
+    ctx:()=>'Select all that apply.',type:'multi',
+    opts:[
+      {l:'Handwriting has become small and cramped (micrographia)',v:'micro',sc:{pd:3}},
+      {l:'Reduced arm swing when walking',v:'swing',sc:{pd:3}},
+      {l:'Muscle stiffness or rigidity',v:'rigid',sc:{pd:3}},
+      {l:'Slowness starting or carrying out movements (bradykinesia)',v:'brady',sc:{pd:3}},
+      {l:'Loss of sense of smell in recent years',v:'smell',sc:{pd:3}},
+      {l:'Acting out or vocalising during dreams (REM sleep behaviour)',v:'rem',sc:{pd:4}},
+      {l:'Anxiety or stress worsening the tremor',v:'stress_t',sc:{anx:2,et:1}},
+      {l:'None of the above',v:'none',sc:{}},
+    ]},
+
+  move_type:{id:'move_type',section:'Movement & Balance',col:'#1e6a4a',
+    text:()=>'What best describes the movement problem? Select all that apply.',ctx:()=>'',type:'multi',
+    opts:[
+      {l:'Slowness — movements take noticeably longer than before',v:'slow',sc:{pd:3}},
+      {l:'Muscle stiffness or rigidity',v:'stiff',sc:{pd:3}},
+      {l:'Balance problems — unsteady, tendency to fall or stumble',v:'balance',sc:{pd:2,nph:3,cbl:2}},
+      {l:'Shuffling gait — short steps, feet barely lifting off the ground',v:'shuffle',sc:{pd:3,nph:3}},
+      {l:'Freezing episodes — feet suddenly feel "stuck" or glued',v:'freeze',sc:{pd:3}},
+      {l:'Coordination problems — clumsiness, dropping things',v:'coord',sc:{cbl:3,ms_m:2}},
+      {l:'Weakness in one or more limbs',v:'weak',sc:{stroke:3,ms_m:3}},
+    ]},
+
+  move_falls:{id:'move_falls',section:'Movement & Balance',col:'#1e6a4a',
+    text:()=>`Has ${pr()} had any falls or near-falls?`,ctx:()=>'',type:'single',
+    opts:[
+      {l:'No falls',v:'none',sc:{}},
+      {l:'Near-falls — stumbling, needing to catch self',v:'near',sc:{pd:1,nph:1}},
+      {l:'One or two actual falls',v:'few',sc:{pd:2,nph:2}},
+      {l:'Multiple falls — a recurring problem',v:'multi',sc:{pd:3,nph:3,psp:3}},
+    ]},
+
+  speech_type:{id:'speech_type',section:'Speech & Language',col:'#3a1a7a',
+    text:()=>'What kind of speech or language problem? Select all that apply.',ctx:()=>'',type:'multi',
+    opts:[
+      {l:'Word-finding — knows what to say but cannot find the word',v:'anomia',sc:{ad:2,stroke:2}},
+      {l:'Slurred or unclear speech',v:'slur',sc:{stroke:3,ms_s:2,cbl:2}},
+      {l:'Very quiet or monotone voice',v:'hypo',sc:{pd:3}},
+      {l:'Difficulty understanding spoken or written language',v:'comp',sc:{stroke:3,ad:2}},
+      {l:'Using wrong words or making up nonsense words',v:'para',sc:{stroke:3,ad:1}},
+      {l:'Swallowing difficulties (dysphagia)',v:'swall',sc:{pd:2,stroke:2,mnd:3}},
+    ]},
+
+  sensory_type:{id:'sensory_type',section:'Sensory & Motor',col:'#1a5a7a',
+    text:()=>'Describe the sensory symptoms. Select all that apply.',ctx:()=>'',type:'multi',
+    opts:[
+      {l:"Numbness or tingling — hands, feet, or face",v:'numb',sc:{ms_s:3,stroke:2}},
+      {l:"Electric shock sensation down the spine when bending the neck (Lhermitte's sign)",v:'lherm',sc:{ms_s:4}},
+      {l:'Weakness in one or more limbs',v:'weak',sc:{stroke:3,ms_m:2}},
+      {l:'Bladder or bowel urgency or incontinence',v:'bladder',sc:{ms_s:2,nph:3}},
+      {l:'Symptoms clearly worse or only on one side of the body',v:'uni',sc:{stroke:3}},
+    ]},
+
+  vision_type:{id:'vision_type',section:'Vision',col:'#1a5a7a',
+    text:()=>'Describe the vision symptom.',ctx:()=>'',type:'single',
+    opts:[
+      {l:'Double vision (diplopia)',v:'diplo',sc:{ms_v:2,stroke:2,psp:2}},
+      {l:'Sudden painless vision loss in one eye',v:'mono',sc:{stroke:3,tia:4}},
+      {l:'Pain in or behind the eye — worse when moving the eye',v:'pain',sc:{ms_v:4}},
+      {l:'Blurred or reduced central vision',v:'blur',sc:{ms_v:2}},
+      {l:'Loss of part of the visual field (e.g. left or right side)',v:'field',sc:{stroke:3}},
+    ]},
+
+  mood_type:{id:'mood_type',section:'Mood & Mental Health',col:'#6a1a5a',
+    text:()=>`What kind of changes ${has()} ${pr()} been experiencing? Select all that apply.`,ctx:()=>'',type:'multi',
+    opts:[
+      {l:'Persistent anxiety, excessive worry, or panic attacks',v:'anxiety',sc:{anx:4}},
+      {l:'Low mood, loss of interest, or hopelessness',v:'depress',sc:{anx:2,pd:2,ad:1}},
+      {l:'Apathy — loss of motivation or emotional blunting',v:'apathy',sc:{ad:3,ftd:3,pd:2}},
+      {l:'Personality or behavioural change — uncharacteristic actions',v:'pers',sc:{ftd:4,ad:2}},
+      {l:'Disinhibition — socially inappropriate behaviour',v:'disinhibit',sc:{ftd:4}},
+      {l:'Physical symptoms with no clear cause — chest tightness, dizziness, nausea',v:'somatic',sc:{anx:3}},
+      {l:'Mood swings or emotional volatility',v:'labile',sc:{stroke:2,ftd:1,anx:2}},
+    ]},
+
+  anx_duration:{id:'anx_duration',section:'Mood & Mental Health',col:'#6a1a5a',
+    text:()=>`How long ${has()} ${pr()} been experiencing these mood or anxiety symptoms?`,ctx:()=>'',type:'single',
+    opts:[
+      {l:'Less than a month',v:'brief',sc:{anx:1}},
+      {l:'1–6 months',v:'months',sc:{anx:2}},
+      {l:'Over 6 months — chronic, ongoing',v:'chronic',sc:{anx:3}},
+      {l:()=>'Most of '+po()+' life — it has always been like this',v:'lifelong',sc:{anx:3}},
+    ]},
+
+  anx_triggers:{id:'anx_triggers',section:'Mood & Mental Health',col:'#6a1a5a',
+    text:()=>'Do the symptoms seem connected to specific triggers or situations?',ctx:()=>'',type:'single',
+    opts:[
+      {l:'Yes — clearly linked to stress, social situations, or specific fears',v:'triggered',sc:{anx:3}},
+      {l:'Somewhat — there are triggers but it also happens without them',v:'partial',sc:{anx:2}},
+      {l:'No — comes on unpredictably or constantly',v:'none',sc:{anx:1,pd:1}},
+    ]},
+
+  headache_type:{id:'headache_type',section:'Headache',col:'#7a1a1a',
+    text:()=>'Describe the headache.',ctx:()=>'',type:'single',
+    opts:[
+      {l:'The worst headache of my life — sudden, explosive onset',v:'thunder',sc:{stroke:5}},
+      {l:'A new headache, different from any before — no obvious cause',v:'new',sc:{stroke:2}},
+      {l:'Worse in the morning or when lying down',v:'positional',sc:{iih:3}},
+      {l:'Chronic daily or near-daily headache, gradually worsening',v:'chronic',sc:{iih:2}},
+      {l:'Migraine-type — with visual aura, one-sided, nausea',v:'migraine',sc:{tia:1,anx:1}},
+    ]},
+
+  risk:{id:'risk',section:'Risk Factors',col:'#5a5a4a',
+    text:()=>`Which of the following apply to ${pr()}? Select all that apply.`,
+    ctx:()=>'Background health information helps calibrate risk.',type:'multi',
+    opts:[
+      {l:"Family history of dementia, Parkinson's, or neurological disease",v:'fhx',sc:{ad:2,pd:1}},
+      {l:'High blood pressure (hypertension)',v:'htn',sc:{stroke:2,vasc:2}},
+      {l:'Diabetes or pre-diabetes',v:'dm',sc:{stroke:2,vasc:2,ad:1}},
+      {l:'Atrial fibrillation (irregular heartbeat)',v:'af',sc:{stroke:3}},
+      {l:'Current or past smoker',v:'smoke',sc:{stroke:2,vasc:2}},
+      {l:'History of head injury or concussion',v:'hx_head',sc:{cte:3,pd:1}},
+      {l:'Chronic high stress or burnout',v:'stress',sc:{anx:2}},
+      {l:'Poor or disrupted sleep (ongoing)',v:'sleep',sc:{anx:2,ad:1}},
+      {l:'Significant recent life event (bereavement, loss, trauma)',v:'trauma',sc:{anx:3}},
+      {l:'None of the above',v:'none',sc:{}},
+    ]},
+};
+
+// ── CONDITIONS ────────────────────────────────────────────────────────────
+const CONDS={
+  pd:{name:"Parkinson's disease",cl:"(Parkinsonism / PD)",bar:'#c4851a'},
+  et:{name:"Essential tremor",cl:"(ET)",bar:'#7ab040'},
+  ad:{name:"Alzheimer's disease",cl:"(AD)",bar:'#a060b8'},
+  mci:{name:"Mild cognitive impairment",cl:"(MCI)",bar:'#8060a8'},
+  dlb:{name:"Lewy body dementia",cl:"(DLB)",bar:'#b85a90'},
+  ftd:{name:"Frontotemporal dementia",cl:"(FTD)",bar:'#b07040'},
+  nph:{name:"Normal pressure hydrocephalus",cl:"(NPH)",bar:'#4a8aaa'},
+  stroke:{name:"Stroke / cerebrovascular risk",cl:"(CVA / TIA)",bar:'#c03030'},
+  tia:{name:"Transient ischaemic attack",cl:"(TIA)",bar:'#b84030'},
+  ms:{name:"Multiple sclerosis",cl:"(MS)",bar:'#3a7ab8'},
+  cbl:{name:"Cerebellar syndrome",cl:"(cerebellar ataxia)",bar:'#3a9a6a'},
+  anx:{name:"Anxiety / stress-related disorder",cl:"(GAD / adjustment disorder)",bar:'#9a7ab8'},
+  vasc:{name:"Vascular cognitive impairment",cl:"(VCI)",bar:'#9a5a40'},
+  mnd:{name:"Motor neurone disease",cl:"(MND / ALS)",bar:'#803030'},
+  psp:{name:"Progressive supranuclear palsy",cl:"(PSP)",bar:'#9a5a70'},
+  iih:{name:"Raised intracranial pressure",cl:"(IIH / other)",bar:'#7a4a9a'},
+  cte:{name:"Chronic traumatic encephalopathy risk",cl:"(CTE)",bar:'#705030'},
+};
+
+function consolidate(raw){
+  const ms=Math.max(raw.ms_r||0,raw.ms_s||0,raw.ms_m||0,raw.ms_v||0,raw.ms_t||0);
+  const out={...raw};
+  ['ms_r','ms_s','ms_m','ms_v','ms_t'].forEach(k=>delete out[k]);
+  if(ms>0)out.ms=ms;
+  return out;
+}
+
+// ── BRANCHING ─────────────────────────────────────────────────────────────
+function nextId(qId,ans){
+  if(qId==='entry') return 'duration';
+  if(qId==='duration') return 'progression';
+  if(qId==='progression'){
+    const v=Array.isArray(answers.entry)?answers.entry[0]:answers.entry;
+    const map={memory:'mem_type',tremor:'tremor_when',movement:'move_type',
+                speech:'speech_type',vision:'vision_type',mood:'mood_type',
+                sensory:'sensory_type',headache:'headache_type'};
+    return map[v]||'risk';
+  }
+  if(qId==='mem_type')  return 'mem_hint';
+  if(qId==='mem_hint')  return 'mem_fn';
+  if(qId==='mem_fn')    return 'mem_assoc';
+  if(qId==='mem_assoc') return 'risk';
+  if(qId==='tremor_when')  return 'tremor_where';
+  if(qId==='tremor_where') return 'tremor_assoc';
+  if(qId==='tremor_assoc') return 'risk';
+  if(qId==='move_type')  return 'move_falls';
+  if(qId==='move_falls') return 'risk';
+  if(qId==='speech_type'||qId==='vision_type'||qId==='sensory_type'||qId==='headache_type') return 'risk';
+  if(qId==='mood_type'){
+    const young=['18-24','25-29','30-39'].includes(ageGroup);
+    const sel=Array.isArray(ans)?ans:[ans];
+    if(young&&sel.some(v=>['anxiety','depress','somatic','labile'].includes(v))) return 'anx_duration';
+    return 'risk';
+  }
+  if(qId==='anx_duration') return 'anx_triggers';
+  if(qId==='anx_triggers') return 'risk';
+  return null;
+}
+
+// ── WHO SCREEN ────────────────────────────────────────────────────────────
+function goWho(){ show('screen-landing','screen-who'); }
+
+function pickWho(mode,el){
+  whoMode=mode;
+  document.querySelectorAll('.who-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('age-section').style.display='block';
+  checkWhoBtn();
+}
+function pickAge(age,el){
+  ageGroup=age;
+  document.querySelectorAll('.age-btn').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');
+  checkWhoBtn();
+}
+function checkWhoBtn(){
+  if(whoMode&&ageGroup) document.getElementById('who-next-btn').classList.add('on');
+}
+function goQuiz(){
+  if(!whoMode||!ageGroup) return;
+  show('screen-who','screen-quiz');
+  qStack=['entry']; curIdx=0;
+  renderQ();
+}
+
+// ── QUIZ ──────────────────────────────────────────────────────────────────
+function renderQ(){
+  const qId=qStack[curIdx], q=Q[qId];
+  const pct=Math.round((curIdx/Math.max(qStack.length+2,9))*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-lbl').textContent=pct+'%';
+
+  const curAns=answers[qId], isMulti=q.type==='multi';
+  document.getElementById('q-area').innerHTML=`
+    <div class="q-section-tag"><div class="q-section-bar" style="background:${q.col}"></div>${q.section}</div>
+    <div class="q-text">${q.text()}</div>
+    ${q.ctx()?`<div class="q-ctx">${q.ctx()}</div>`:'<div style="margin-bottom:26px"></div>'}
+    ${isMulti?'<div class="multi-hint">Select all that apply</div>':''}
+    <div class="options" id="opts"></div>
+    <div class="nav-row">
+      ${curIdx>0?'<button class="btn-back" onclick="goBack()">← Back</button>':''}
+      <button class="btn-next" id="btn-nxt" onclick="advance()">Continue →</button>
+    </div>`;
+
+  const optsEl=document.getElementById('opts');
+  q.opts.forEach(opt=>{
+    const lbl=typeof opt.l==='function'?opt.l():opt.l;
+    const sel=isMulti?(Array.isArray(curAns)&&curAns.includes(opt.v)):curAns===opt.v;
+    const btn=document.createElement('button');
+    btn.className='opt'+(isMulti?' multi':'')+(sel?' sel':'');
+    btn.innerHTML=`<span class="opt-bul"></span>${lbl}`;
+    btn.onclick=()=>pick(opt.v,isMulti,btn);
+    optsEl.appendChild(btn);
+  });
+  refreshNext();
+}
+
+function pick(v,isMulti,btn){
+  const qId=qStack[curIdx];
+  if(isMulti){
+    if(!Array.isArray(answers[qId])) answers[qId]=[];
+    if(v==='none'){
+      answers[qId]=['none'];
+      document.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));
+      btn.classList.add('sel');
+    } else {
+      answers[qId]=answers[qId].filter(x=>x!=='none');
+      const i=answers[qId].indexOf(v);
+      if(i>=0){answers[qId].splice(i,1);btn.classList.remove('sel');}
+      else{answers[qId].push(v);btn.classList.add('sel');}
+      document.querySelectorAll('.opt').forEach(b=>{
+        if(b.textContent.trim().startsWith('None')) b.classList.remove('sel');
+      });
+    }
+  } else {
+    answers[qId]=v;
+    document.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));
+    btn.classList.add('sel');
+  }
+  refreshNext();
+}
+
+function refreshNext(){
+  const ans=answers[qStack[curIdx]];
+  const ok=Array.isArray(ans)?ans.length>0:ans!==undefined;
+  document.getElementById('btn-nxt')?.classList.toggle('on',ok);
+}
+
+function advance(){
+  const qId=qStack[curIdx], ans=answers[qId];
+  if(!(Array.isArray(ans)?ans.length>0:ans!==undefined)) return;
+  const nxt=nextId(qId,ans);
+  if(nxt&&curIdx===qStack.length-1) qStack.push(nxt);
+  if(curIdx<qStack.length-1){curIdx++;renderQ();}
+  else showResults();
+}
+function goBack(){ if(curIdx>0){curIdx--;renderQ();} }
+
+// ── SCORING ───────────────────────────────────────────────────────────────
+function score(){
+  const raw={};
+  Object.entries(answers).forEach(([qId,ans])=>{
+    const q=Q[qId]; if(!q) return;
+    const vals=Array.isArray(ans)?ans:[ans];
+    vals.forEach(v=>{
+      const opt=q.opts.find(o=>o.v===v);
+      if(!opt||!opt.sc) return;
+      Object.entries(opt.sc).forEach(([c,p])=>{ raw[c]=(raw[c]||0)+p; });
+    });
+  });
+  return consolidate(raw);
+}
+
+function urgency(sc){
+  if(answers.headache_type==='thunder') return 'red';
+  if((sc.stroke||0)>=5||(sc.tia||0)>=4) return 'red';
+  if(answers.duration==='acute') return 'amber';
+  if((sc.stroke||0)>=3||(sc.mnd||0)>=3) return 'amber';
+  return 'green';
+}
+
+// ── RESULTS ───────────────────────────────────────────────────────────────
+function showResults(){
+  show('screen-quiz','screen-results');
+  window.scrollTo(0,0);
+  document.getElementById('rpt-date').textContent=
+    new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+
+  const sc=score(), urg=urgency(sc);
+
+  // Urgency flag
+  const flagCfg={
+    red:{cls:'red',icon:'🔴',title:'Seek medical attention today',
+      body:'One or more symptoms described warrant same-day or urgent medical evaluation. Please contact your General Practitioner immediately or attend urgent care. If symptoms include sudden severe headache, face drooping, arm weakness, or speech difficulty — call emergency services.'},
+    amber:{cls:'amber',icon:'🟡',title:'See your General Practitioner within 1–2 weeks',
+      body:'The symptom pattern warrants timely evaluation by your General Practitioner. These findings are not an emergency, but should not be left unaddressed for months.'},
+    green:{cls:'green',icon:'🟢',title:'Schedule a routine appointment with your General Practitioner',
+      body:'No immediate red flags were detected. The symptoms are worth discussing with your General Practitioner, who may refer you for further assessment.'},
+  };
+  const fc=flagCfg[urg];
+  document.getElementById('flag-area').innerHTML=
+    `<div class="flag-bar ${fc.cls}"><div class="flag-icon">${fc.icon}</div><div><div class="flag-title">${fc.title}</div><div class="flag-body">${fc.body}</div></div></div>`;
+
+  // Timeline
+  const tl=[];
+  const ev=Array.isArray(answers.entry)?answers.entry[0]:answers.entry;
+  if(ev){
+    const eo=Q.entry.opts.find(o=>o.v===ev);
+    const el=eo?(typeof eo.l==='function'?eo.l():eo.l):ev;
+    tl.push({l:'Primary complaint',v:el,on:true});
+  }
+  if(answers.duration){
+    const o=Q.duration.opts.find(o=>o.v===answers.duration);
+    if(o) tl.push({l:'Duration',v:typeof o.l==='function'?o.l():o.l,on:true});
+  }
+  if(answers.progression){
+    const o=Q.progression.opts.find(o=>o.v===answers.progression);
+    if(o) tl.push({l:'Pattern',v:typeof o.l==='function'?o.l():o.l,on:true});
+  }
+  ['mem_type','tremor_where','tremor_assoc','move_type','speech_type','sensory_type','mood_type','mem_assoc'].forEach(qId=>{
+    if(!answers[qId]) return;
+    const vals=Array.isArray(answers[qId])?answers[qId]:[answers[qId]];
+    const lbls=vals.filter(v=>v!=='none').map(v=>{
+      const o=Q[qId]?.opts.find(opt=>opt.v===v);
+      return o?(typeof o.l==='function'?o.l():o.l):null;
+    }).filter(Boolean);
+    if(lbls.length) tl.push({l:Q[qId]?.section||qId,v:lbls.join(' · '),on:true});
+  });
+  const rfv=Array.isArray(answers.risk)?answers.risk:[];
+  const rfl=rfv.filter(v=>v!=='none').map(v=>{
+    const o=Q.risk.opts.find(opt=>opt.v===v);
+    return o?(typeof o.l==='function'?o.l():o.l):null;
+  }).filter(Boolean);
+  if(rfl.length) tl.push({l:'Risk factors',v:rfl.join(' · '),on:false});
+
+  document.getElementById('timeline-area').innerHTML=tl.map(i=>
+    `<div class="tl-item"><div class="tl-dot ${i.on?'on':''}"></div><div><div class="tl-lbl">${i.l}</div><div class="tl-val">${i.v}</div></div></div>`
+  ).join('');
+
+  // Differentials
+  const sorted=Object.entries(sc).sort((a,b)=>b[1]-a[1]).filter(([k,v])=>v>0&&CONDS[k]).slice(0,4);
+  const maxSc=sorted[0]?.[1]||1;
+  document.getElementById('diff-note').textContent=
+    'These conditions are consistent with your symptom pattern. This is NOT a diagnosis — only a qualified clinician can determine that after examination.';
+  document.getElementById('diff-area').innerHTML=sorted.map(([k,s])=>{
+    const c=CONDS[k], pct=Math.round((s/maxSc)*100), mt=matchText(k);
+    return `<div class="diff-item">
+      <div class="diff-top">
+        <div><span class="diff-name">${c.name}</span> <span class="diff-clinical">${c.cl}</span></div>
+        <div class="rel-track"><div class="rel-fill" data-p="${pct}" style="background:${c.bar}"></div></div>
+      </div>
+      <div class="diff-match">${mt.match}</div>
+      <div class="diff-caveat">${mt.caveat}</div>
+    </div>`;
+  }).join('');
+  setTimeout(()=>document.querySelectorAll('.rel-fill').forEach(el=>el.style.width=el.dataset.p+'%'),200);
+
+  // Referral
+  const topKeys=sorted.map(d=>d[0]);
+  const refs=['Bring this report to your General Practitioner as the starting point for any referral.'];
+  if(topKeys.includes('stroke')||topKeys.includes('tia'))
+    refs.push('Request urgent neurovascular assessment: carotid Doppler ultrasound, ECG, and brain MRI or CT scan.');
+  if(topKeys.includes('pd')||topKeys.includes('et'))
+    refs.push("Ask for a referral to a Movement Disorder Neurologist or a Parkinson's specialist.");
+  if(topKeys.some(k=>['ad','mci','dlb','ftd','nph','vasc'].includes(k)))
+    refs.push('Ask for a Memory Clinic referral, cognitive assessment (MoCA / MMSE), and MRI brain scan.');
+  if(topKeys.includes('ms'))
+    refs.push('Request neurology referral with MRI brain and spine with gadolinium contrast.');
+  if(topKeys.includes('mnd'))
+    refs.push('Request urgent neurology referral. EMG and nerve conduction studies will be required.');
+  if(topKeys.includes('anx'))
+    refs.push('Consider referral to a clinical psychologist or psychiatrist. CBT has strong evidence for GAD and related disorders.');
+  refs.push('Ask your General Practitioner to rule out reversible causes: thyroid function (TSH), B12, folate, full blood count, HbA1c, and urea/electrolytes.');
+  document.getElementById('referral-area').innerHTML=
+    `<div class="referral-title">Recommended referral pathway</div><ul class="ref-list">${refs.map(r=>`<li>${r}</li>`).join('')}</ul>`;
+
+  // Build context for AI
+  const ansNarr=qStack.map(qId=>{
+    const q=Q[qId]; if(!q||!answers[qId]) return null;
+    const vals=Array.isArray(answers[qId])?answers[qId]:[answers[qId]];
+    const lbls=vals.filter(v=>v!=='none').map(v=>{
+      const o=q.opts.find(o=>o.v===v);
+      return o?(typeof o.l==='function'?o.l():o.l):null;
+    }).filter(Boolean);
+    return lbls.length?`${q.section}: ${lbls.join(', ')}`:null;
+  }).filter(Boolean).join('\n');
+
+  const topConds=sorted.slice(0,3).map(([k])=>CONDS[k]?.name).join(', ');
+  reportContext=`Assessment for ${whoMode==='self'?'self':'family member'}, age group ${ageGroup}.\nPrimary complaint: ${ev}.\nSymptom answers:\n${ansNarr}\nTop differentials: ${topConds}\nUrgency level: ${urg}`;
+
+  // Call Flask for AI summary
+  fetchSummary(ansNarr, topConds, urg);
+  initChat();
+}
+
+// ── AI SUMMARY (calls Flask /api/summary) ─────────────────────────────────
+async function fetchSummary(ansNarr, topConds, urg){
+  try{
+    const res=await fetch('/api/summary',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({whoMode,ageGroup,answerNarrative:ansNarr,topConditions:topConds,urgency:urg})
+    });
+    const data=await res.json();
+    document.getElementById('ai-sum-area').className='ai-sum-text';
+    document.getElementById('ai-sum-area').textContent=data.text||data.error||'Summary unavailable.';
+  }catch(e){
+    document.getElementById('ai-sum-area').className='ai-sum-text';
+    document.getElementById('ai-sum-area').textContent='Could not load clinical interpretation. Please ensure the server is running.';
+  }
+}
+
+// ── CHAT (calls Flask /api/chat with streaming) ────────────────────────────
+function initChat(){
+  chatHistory=[
+    {role:'user',content:`I have completed the Axonova neurological symptom assessment. Here is my context:\n${reportContext}`},
+    {role:'assistant',content:"I've reviewed your symptom assessment. Feel free to ask me anything — about what the results mean, what to expect at a General Practitioner appointment, what a specific term means, or anything else on your mind."}
+  ];
+}
+
+function sendSug(el){
+  document.getElementById('chat-input').value=el.textContent;
+  el.remove();
+  sendChat();
+}
+function chatKeydown(e){ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat();} }
+
+async function sendChat() {
+    const inp = document.getElementById('chat-input');
+    const msg = inp.value.trim();
+    if (!msg) return;
+    inp.value = '';
+    document.getElementById('chat-sugs').innerHTML = '';
+
+    appendMsg('user', msg);
+    chatHistory.push({ role: 'user', content: msg });
+
+    const btn = document.getElementById('chat-send-btn');
+    btn.disabled = true;
+    btn.textContent = '…';
+
+    const msgs = document.getElementById('chat-messages');
+    const wrap = document.createElement('div');
+    wrap.className = 'msg msg-ai';
+
+    // Give each bubble a unique ID so streaming targets the right one
+    const bubbleId = 'bubble-' + Date.now();
+    wrap.innerHTML = `<div class="msg-sender">Axonova</div><div class="msg-bubble" id="${bubbleId}">▌</div>`;
+    msgs.appendChild(wrap);
+    msgs.scrollTop = msgs.scrollHeight;
+
+    let fullReply = '';
+
+    try {
+        const res = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ history: chatHistory, reportContext: reportContext })
+        });
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        const bubble = document.getElementById(bubbleId);
+
+        while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            const chunk = decoder.decode(value, { stream: true });
+            fullReply += chunk;
+            bubble.textContent = fullReply + '▌';
+            msgs.scrollTop = msgs.scrollHeight;
+        }
+
+        bubble.textContent = fullReply;
+        chatHistory.push({ role: 'assistant', content: fullReply });
+
+    } catch (e) {
+        document.getElementById(bubbleId).textContent = "Could not reach the server. Make sure Flask is running.";
+    }
+
+    btn.disabled = false;
+    btn.textContent = 'Send';
+}
+
+function appendMsg(role, text) {
+    const msgs = document.getElementById('chat-messages');
+    const wrap = document.createElement('div');
+    wrap.className = `msg msg-${role}`;
+    const label = role === 'ai' ? 'Axonova' : 'You';
+    wrap.innerHTML = `<div class="msg-sender">${label}</div><div class="msg-bubble">${escHtml(text)}</div>`;
+    msgs.appendChild(wrap);
+    msgs.scrollTop = msgs.scrollHeight;
+}
+function escHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>'); }
+
+// ── MATCH TEXT ────────────────────────────────────────────────────────────
+function matchText(k){
+  const M={
+    pd:{match:"Symptom pattern consistent with Parkinsonism: rest tremor, unilateral onset, bradykinesia, rigidity, and REM sleep behaviour disorder are hallmark features of Parkinson's disease.",caveat:"Essential tremor and drug-induced parkinsonism must be excluded. A Movement Disorder Specialist assessment is recommended."},
+    et:{match:"Bilateral postural or action tremor without other Parkinsonian features is the characteristic presentation of essential tremor (ET).",caveat:"ET is the most common movement disorder and is benign, though it can be disabling. The absence of rest tremor and rigidity distinguishes it from PD."},
+    ad:{match:"Progressive episodic memory loss — particularly for recent events — with impaired recall that does not improve with hints, is consistent with Alzheimer's-type pathology.",caveat:"Neuropsychological testing and imaging (MRI, amyloid PET) are needed to confirm. Reversible causes including thyroid dysfunction, B12 deficiency, and depression should be excluded first."},
+    mci:{match:"Subjective cognitive complaints with largely preserved daily functioning may represent Mild Cognitive Impairment — an important risk state for progression to dementia.",caveat:"Not all MCI progresses to dementia. Annual monitoring and lifestyle intervention (exercise, sleep, cardiovascular risk management) are appropriate first steps."},
+    dlb:{match:"The combination of cognitive fluctuation, recurrent visual hallucinations, and Parkinsonism forms the core diagnostic triad of Lewy body dementia (DLB).",caveat:"DLB is frequently misdiagnosed as AD or Parkinson's dementia. Critically, antipsychotic medications can cause severe adverse reactions in DLB — this must be flagged to any treating clinician."},
+    ftd:{match:"Prominent personality change, apathy, disinhibition, or compulsive behaviour — particularly where these precede or outweigh memory loss — points toward frontotemporal dementia (FTD).",caveat:"FTD typically presents in people aged 45–65 and is frequently misdiagnosed as a psychiatric disorder in its early stages."},
+    nph:{match:"The triad of gait disturbance (magnetic gait), cognitive impairment, and urinary incontinence is classic for Normal Pressure Hydrocephalus (NPH).",caveat:"NPH is one of the few potentially reversible dementias. Cerebrospinal fluid shunting can significantly improve symptoms if diagnosed early."},
+    stroke:{match:"Elevated cardiovascular risk factors and/or acute or focal neurological symptom onset raises concern for cerebrovascular disease or elevated stroke risk.",caveat:"A TIA (mini-stroke) produces symptoms identical to stroke but resolves within 24 hours. Both require urgent investigation — stroke risk is highest in the 48 hours following TIA."},
+    tia:{match:"Transient monocular vision loss, transient speech disturbance, or transient limb weakness are classic TIA features requiring urgent assessment.",caveat:"After TIA, stroke risk is highest in the first 48–72 hours. ABCD2 score calculation and carotid imaging are needed urgently."},
+    ms:{match:"Relapsing neurological symptoms affecting sensory, visual, motor, or bladder function in a younger person are characteristic of Multiple Sclerosis (MS).",caveat:"McDonald criteria require evidence of dissemination in time and space, confirmed on MRI. Neurology referral with MRI brain and spine is essential."},
+    anx:{match:"The symptom profile — including persistent worry, physical symptoms without clear organic cause, sleep disruption, and mood changes — is consistent with an anxiety or stress-related disorder.",caveat:"Anxiety disorders are among the most treatable conditions. However, it is important to rule out organic causes (thyroid, anaemia, cardiac) before attributing symptoms to anxiety alone."},
+    cbl:{match:"Coordination difficulties, action tremor, and balance problems suggest cerebellar system involvement (cerebellar syndrome or ataxia).",caveat:"Causes are diverse — MS, hereditary ataxias, alcohol, paraneoplastic syndromes. MRI brain and specialist evaluation are required."},
+    vasc:{match:"Cardiovascular risk factors alongside cognitive changes suggest vascular contributions to cognitive impairment (VCI).",caveat:"Aggressive vascular risk management — blood pressure, diabetes, cholesterol — can slow or prevent progression."},
+    mnd:{match:"Progressive swallowing difficulty alongside limb weakness may indicate motor neurone disease (MND/ALS) involvement.",caveat:"MND is a serious progressive condition. Early neurology referral allows optimal management, multidisciplinary support, and access to treatments."},
+    iih:{match:"Morning headaches worsened by lying down, particularly with visual symptoms, may indicate raised intracranial pressure (idiopathic intracranial hypertension / IIH).",caveat:"IIH requires fundoscopy to assess for papilloedema. Urgent assessment is warranted if vision is affected."},
+    cte:{match:"History of repeated head injuries alongside cognitive or mood changes raises consideration of chronic traumatic encephalopathy (CTE) risk.",caveat:"CTE can only be definitively diagnosed post-mortem. However, the risk profile warrants neurological evaluation and cognitive monitoring."},
+  };
+  return M[k]||{match:"Symptom pattern shows overlap with this condition.",caveat:"Further clinical evaluation is required."};
+}
+
+// ── UTILS ─────────────────────────────────────────────────────────────────
+function show(hideId,showId){
+  document.getElementById(hideId).style.display='none';
+  const el=document.getElementById(showId);
+  el.style.display='block';
+  el.classList.remove('screen');
+  void el.offsetWidth;
+  el.classList.add('screen');
+}
+function restart(){
+  whoMode=null;ageGroup=null;answers={};qStack=[];curIdx=0;chatHistory=[];reportContext='';
+  show('screen-results','screen-landing');
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
